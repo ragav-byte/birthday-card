@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Figma Hand:Regular';
+  src: url('https://static.figma.com/font/FigmaHand-Regular_2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter:Regular';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif Pro:Regular';
+  src: url('https://static.figma.com/font/SourceSerifPro-Regular_2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Caveat:Regular';
+  src: url('https://static.figma.com/font/Caveat_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-card-caveat: 'Caveat:Regular', cursive;
+  --font-note-hand: 'Figma Hand:Regular', cursive;
+  --font-note-sans: 'Inter:Regular', sans-serif;
+  --font-note-serif: 'Source Serif Pro:Regular', Georgia, serif;
+  --animate-sticker-wobble: sticker-wobble 1100ms ease-in-out infinite;
+  --animate-sticker-pulse: sticker-pulse 2400ms ease-in-out infinite;
+  --animate-note-sticker: sticker-wobble 1750ms ease-in-out infinite;
+  --animate-note-arrival: note-arrival 650ms ease-out;
+  --animate-note-type: note-type 3300ms ease-in-out 500ms infinite;
+  --animate-star-twinkle: star-twinkle 2100ms ease-in-out infinite;
+  --animate-star-dart: star-dart 2600ms infinite;
+  --animate-sticker-swim: sticker-swim 3100ms ease-in-out infinite;
+  --animate-confetti-pop: confetti-pop 2s linear both;
+
+  @keyframes confetti-pop {
+    0% {
+      opacity: 0;
+      transform: translate(var(--confetti-launch-x), var(--confetti-launch-y)) scale(0.45);
+      animation-timing-function: cubic-bezier(0.12, 0.68, 0.22, 1);
+    }
+    32% {
+      opacity: 1;
+      transform: translate(0, 0) rotate(calc(var(--confetti-spin) * 0.45));
+      animation-timing-function: ease-in;
+    }
+    78% { opacity: 1; }
+    100% {
+      opacity: 0;
+      transform: translate(var(--confetti-drift), var(--confetti-drop)) rotate(var(--confetti-spin));
+    }
+  }
+
+  @keyframes sticker-swim {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    45% { transform: translate(6%, -7%) rotate(-5deg); }
+    70% { transform: translate(9%, -2%) rotate(4deg); }
+  }
+
+  @keyframes star-twinkle {
+    0%, 100% { scale: 1; }
+    44% { scale: 1.09; }
+    68% { scale: 0.98; }
+  }
+
+  @keyframes star-dart {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+      scale: 1;
+    }
+    42% {
+      transform: translate(-4%, 3%) rotate(-5deg);
+      scale: 0.96;
+      animation-timing-function: ease-out;
+    }
+    57% {
+      transform: translate(17%, -39%) rotate(15deg);
+      scale: 1.12;
+      animation-timing-function: ease-in-out;
+    }
+  }
+
+  @keyframes note-arrival {
+    from { translate: 0 0.45em; }
+    to { translate: 0 0; }
+  }
+
+  @keyframes note-type {
+    0%, 29%, 100% {
+      font-family: var(--font-note-serif);
+      scale: 1;
+    }
+    33%, 61% {
+      font-family: var(--font-note-hand);
+      scale: 1.06;
+    }
+    65%, 94% {
+      font-family: var(--font-note-sans);
+      scale: 1;
+    }
+  }
+
+  @keyframes sticker-pulse {
+    0%, 100% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.035;
+    }
+  }
+
+  @keyframes sticker-wobble {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+    75% {
+      transform: rotate(-1.5deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
