@@ -562,19 +562,10 @@ function BirthdayCelebration() {
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(() => !window.location.hash)
-  const skipRef = useRef<HTMLButtonElement>(null)
-  const mainRef = useRef<HTMLElement>(null)
-  const restoreFocus = useRef(false)
 
   useEffect(() => {
-    if (!showIntro) {
-      if (restoreFocus.current) mainRef.current?.focus({ preventScroll: true })
-      return
-    }
-    const timer = window.setTimeout(() => {
-      restoreFocus.current = document.activeElement === skipRef.current
-      setShowIntro(false)
-    }, 5000)
+    if (!showIntro) return
+    const timer = window.setTimeout(() => setShowIntro(false), 5000)
     return () => window.clearTimeout(timer)
   }, [showIntro])
 
@@ -589,21 +580,10 @@ export default function App() {
             <div aria-hidden="true" className="h-2 w-full max-w-48 overflow-hidden rounded-full bg-[#f4e0e7] motion-reduce:hidden">
               <div className="h-full origin-left rounded-full bg-[#a32953] motion-safe:animate-birthday-loading" />
             </div>
-            <button
-              ref={skipRef}
-              type="button"
-              className="min-h-11 px-4 text-sm font-semibold underline underline-offset-4"
-              onClick={() => {
-                restoreFocus.current = true
-                setShowIntro(false)
-              }}
-            >
-              Skip intro
-            </button>
           </div>
         </section>
       )}
-      <main ref={mainRef} tabIndex={-1} inert={showIntro} className="w-full bg-white">
+      <main inert={showIntro} className="w-full bg-white">
         <Cover />
         <BirthdayNote />
         <BirthdayReels />
