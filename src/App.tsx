@@ -561,13 +561,57 @@ function BirthdayCelebration() {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(() => !window.location.hash)
+  const skipRef = useRef<HTMLButtonElement>(null)
+  const mainRef = useRef<HTMLElement>(null)
+  const restoreFocus = useRef(false)
+
+  useEffect(() => {
+    if (!showIntro) {
+      if (restoreFocus.current) mainRef.current?.focus({ preventScroll: true })
+      return
+    }
+    const timer = window.setTimeout(() => {
+      restoreFocus.current = document.activeElement === skipRef.current
+      setShowIntro(false)
+    }, 5000)
+    return () => window.clearTimeout(timer)
+  }, [showIntro])
+
   return (
-    <main className="w-full bg-white">
-      <Cover />
-      <BirthdayNote />
-      <BirthdayReels />
-      <BirthdayFinale />
-      <BirthdayCelebration />
-    </main>
+    <>
+      {showIntro && (
+        <section aria-labelledby="birthday-intro-title" className="fixed inset-0 z-50 grid place-items-center overflow-auto bg-[#fff9f2] px-5 py-6 text-[#33202b]">
+          <div className="grid w-full max-w-sm justify-items-center gap-4 rounded-3xl border border-[#edcbd5] bg-white px-6 py-8 text-center shadow-sm">
+            <img src={`${assetPathPrefix}/4052c698b87f0053.png`} alt="" className="size-[clamp(3rem,14dvh,6rem)] object-contain motion-safe:animate-note-sticker" />
+            <h1 id="birthday-intro-title" className="font-card-caveat text-4xl leading-none">Happy 25th, Rashmi!</h1>
+            <blockquote className="font-card-caveat text-3xl leading-tight">“I’m a little bit Alexis.”</blockquote>
+            <p className="text-sm">— Alexis, <cite>Schitt’s Creek</cite></p>
+            <p role="status" className="text-sm">Getting your birthday card ready…</p>
+            <div aria-hidden="true" className="h-2 w-full max-w-48 overflow-hidden rounded-full bg-[#f4e0e7] motion-reduce:hidden">
+              <div className="h-full origin-left rounded-full bg-[#a32953] motion-safe:animate-birthday-loading" />
+            </div>
+            <button
+              ref={skipRef}
+              type="button"
+              className="min-h-11 px-4 text-sm font-semibold underline underline-offset-4"
+              onClick={() => {
+                restoreFocus.current = true
+                setShowIntro(false)
+              }}
+            >
+              Skip intro
+            </button>
+          </div>
+        </section>
+      )}
+      <main ref={mainRef} tabIndex={-1} inert={showIntro} className="w-full bg-white">
+        <Cover />
+        <BirthdayNote />
+        <BirthdayReels />
+        <BirthdayFinale />
+        <BirthdayCelebration />
+      </main>
+    </>
   )
 }

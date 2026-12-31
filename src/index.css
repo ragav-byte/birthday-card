@@ -46,6 +46,12 @@
   --animate-star-dart: star-dart 2600ms infinite;
   --animate-sticker-swim: sticker-swim 3100ms ease-in-out infinite;
   --animate-confetti-pop: confetti-pop 2s linear both;
+  --animate-birthday-loading: birthday-loading 5s linear both;
+
+  @keyframes birthday-loading {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
 
   @keyframes confetti-pop {
     0% {
