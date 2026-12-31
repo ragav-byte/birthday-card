@@ -584,9 +584,7 @@ export default function App() {
         <section aria-labelledby="birthday-intro-title" className="fixed inset-0 z-50 grid place-items-center overflow-auto bg-[#fff9f2] px-5 py-6 text-[#33202b]">
           <div className="grid w-full max-w-sm justify-items-center gap-4 rounded-3xl border border-[#edcbd5] bg-white px-6 py-8 text-center shadow-sm">
             <img src={`${assetPathPrefix}/4052c698b87f0053.png`} alt="" className="size-[clamp(3rem,14dvh,6rem)] object-contain motion-safe:animate-note-sticker" />
-            <h1 id="birthday-intro-title" className="font-card-caveat text-4xl leading-none">Happy 25th, Rashmi!</h1>
-            <blockquote className="font-card-caveat text-3xl leading-tight">“I’m a little bit Alexis.”</blockquote>
-            <p className="text-sm">— Alexis, <cite>Schitt’s Creek</cite></p>
+            <h1 id="birthday-intro-title" className="font-card-caveat text-4xl leading-tight">Eww, Rashmi, you’re 25. Ughh.</h1>
             <p role="status" className="text-sm">Getting your birthday card ready…</p>
             <div aria-hidden="true" className="h-2 w-full max-w-48 overflow-hidden rounded-full bg-[#f4e0e7] motion-reduce:hidden">
               <div className="h-full origin-left rounded-full bg-[#a32953] motion-safe:animate-birthday-loading" />
